@@ -209,14 +209,20 @@ export function Allevamento() {
         const panelHeight = getPanelHeight();
         const travelDistance = getTravelDistance();
 
+        // Mobile: altezza "grande" della viewport (100lvh), così il pannello
+        // copre anche l'area sotto la barra di Safari quando si riduce.
+        const isDesktop = window.innerWidth >= 1024;
+
         section.style.setProperty(
           "--allevamento-panel-height",
-          `${panelHeight}px`,
+          isDesktop ? `${panelHeight}px` : `calc(100lvh - ${HEADER_HEIGHT}px)`,
         );
 
         section.style.setProperty(
           "--allevamento-section-height",
-          `${panelHeight + travelDistance}px`,
+          isDesktop
+            ? `${panelHeight + travelDistance}px`
+            : `calc(100lvh - ${HEADER_HEIGHT}px + ${travelDistance}px)`,
         );
       };
 
@@ -558,7 +564,7 @@ export function Allevamento() {
           style={{
             top: `${HEADER_HEIGHT}px`,
             height:
-              "var(--allevamento-panel-height, calc(100dvh - 96px))",
+              "var(--allevamento-panel-height, calc(100lvh - 96px))",
           }}
           className="sticky w-full overflow-hidden bg-[var(--background)]"
         >

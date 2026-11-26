@@ -295,7 +295,7 @@ export function CinematicSnail() {
       aria-label="Il nostro allevamento"
       className="relative h-[400vh] bg-[var(--green)] lg:h-[440vh]"
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#1d2a18]">
+      <div className="sticky top-0 h-[100lvh] overflow-hidden bg-[#1d2a18]">
         <motion.div
           style={{ scale: camScale, rotate: camRotate, x: camX }}
           className="absolute inset-0 will-change-transform"

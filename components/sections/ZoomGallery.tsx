@@ -345,7 +345,7 @@ export function ZoomGallery() {
         ref={containerRef}
         className="relative -mt-14 h-[290vh] sm:-mt-12 sm:h-[285vh] lg:-mt-8 lg:h-[290vh]"
       >
-        <div className="sticky top-0 h-dvh overflow-hidden">
+        <div className="sticky top-0 h-lvh overflow-hidden">
           {images.map(({ src, alt }, index) => (
             <GalleryImage
               key={`${src}-${index}`}

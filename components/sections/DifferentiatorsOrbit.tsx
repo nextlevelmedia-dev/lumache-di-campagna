@@ -194,25 +194,25 @@ function AnimatedValuesPath() {
 
       /*
        * Desktop: altezza misurata in px.
-       * Mobile: il pannello usa 100dvh direttamente nel CSS, così segue
-       * davvero la viewport quando Chrome/Safari mostrano o nascondono
-       * le barre del browser.
+       * Mobile: il pannello usa 100lvh (altezza massima della viewport),
+       * così copre anche l'area sotto la barra di Safari quando si riduce
+       * ed evita la banda vuota in fondo allo schermo.
        */
       section.style.setProperty(
         "--values-panel-height",
-        isDesktop ? `${viewportHeight}px` : "100dvh",
+        isDesktop ? `${viewportHeight}px` : "100lvh",
       );
 
       /*
        * La sezione deve comunque avere una lunghezza numerica di scroll.
-       * 100dvh viene usato anche qui, evitando di congelare innerHeight
+       * 100lvh viene usato anche qui, evitando di congelare innerHeight
        * come altezza visiva del pannello mobile.
        */
       section.style.setProperty(
         "--values-section-height",
         isDesktop
           ? `${viewportHeight + scrollLength}px`
-          : `calc(100dvh + ${scrollLength}px)`,
+          : `calc(100lvh + ${scrollLength}px)`,
       );
 
       window.dispatchEvent(
@@ -623,7 +623,7 @@ function AnimatedValuesPath() {
         ref={panelRef}
         style={{
   top: "96px",
-  height: "calc(var(--values-panel-height, 100dvh) - 96px)",
+  height: "calc(var(--values-panel-height, 100lvh) - 96px)",
 }}
         className="sticky w-full overflow-hidden bg-[var(--green)] [transform:translateZ(0)] [backface-visibility:hidden]"
       >
