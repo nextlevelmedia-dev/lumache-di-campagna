@@ -18,7 +18,13 @@ export function PrivacyBanner() {
     if (dismissed) return;
 
     // Ritardo per non interferire con il caricamento iniziale (LCP)
-    const timer = window.setTimeout(() => setVisible(true), 1200);
+    // Se l'intro è in corso, il banner compare solo dopo la sua chiusura
+    const introPlaying =
+      document.documentElement.getAttribute("data-intro") === "play";
+    const timer = window.setTimeout(
+      () => setVisible(true),
+      introPlaying ? 1900 : 1200
+    );
     return () => window.clearTimeout(timer);
   }, []);
 

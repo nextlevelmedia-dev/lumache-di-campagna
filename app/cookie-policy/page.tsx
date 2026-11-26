@@ -5,8 +5,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
 };
 

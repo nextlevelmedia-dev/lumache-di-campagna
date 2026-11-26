@@ -51,8 +51,8 @@ const slides = [
       "Prodotti autentici, naturali e italiani.",
   },
   {
-    src: "/images/hero/estratti-puri.webp",
-    alt: "Cura della bava",
+    src: "/images/hero/cosmetici-iuvenes-linea.jpg",
+    alt: "Cosmetici IUVENES alla bava di lumaca",
     topEyebrow: "Cosmesi",
     topTitle: "Bava pura",
     bottomEyebrow: "Benessere della pelle",
@@ -491,7 +491,7 @@ function HeroSlider() {
         </div>
 
         {/* Dots */}
-        <div className="absolute right-5 top-5 z-20 flex gap-2">
+        <div className="absolute right-3 top-3 z-20 flex">
           {slides.map((_, slideIndex) => (
             <button
               key={slideIndex}
@@ -500,12 +500,16 @@ function HeroSlider() {
               aria-label={`Vai alla slide ${
                 slideIndex + 1
               }`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                slideIndex === index
-                  ? "w-6 bg-white"
-                  : "w-2 bg-white/50 hover:bg-white/80"
-              }`}
-            />
+              className="group flex h-6 min-w-6 items-center justify-center"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  slideIndex === index
+                    ? "w-6 bg-white"
+                    : "w-2 bg-white/50 group-hover:bg-white/80"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </motion.div>

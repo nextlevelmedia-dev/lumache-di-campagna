@@ -22,6 +22,7 @@ type Product = {
   format: string;
   storage: string;
   usage: string;
+  warnings?: string;
   nutrition?: NutritionRow[];
 };
 
@@ -226,93 +227,100 @@ const jarProducts: Product[] = [
   },
 ];
 
+const COSMETIC_WARNINGS =
+  "Prodotto cosmetico per uso esterno. Non utilizzare in caso di ipersensibilità o allergia a uno o più componenti. Non ingerire. Evitare il contatto con occhi e mucose. Sospendere l'uso in caso di irritazione persistente. Tenere fuori dalla portata dei bambini.";
+
+const COSMETIC_STORAGE =
+  "Conservare in un luogo fresco e asciutto, lontano da fonti di calore e luce diretta.";
+
 const creamProducts: Product[] = [
   {
-    name: "Crema viso rigenerante",
-    image: "/images/products/7.png",
+    name: "Crema viso idratante",
+    image: "/images/cosmetics/crema-viso-idratante.jpg",
     description:
-      "Trattamento quotidiano studiato per nutrire e idratare la pelle del viso, valorizzando le proprietà cosmetiche della bava di lumaca.",
+      "Rigenerante e tonificante, con il 70% di bava di lumaca. Trattamento quotidiano ad azione idratante e rigenerante: la bava di lumaca aiuta a migliorare elasticità, tono e compattezza della pelle, lasciandola morbida, nutrita e visibilmente più luminosa.",
     ingredients:
-      "INCI da inserire utilizzando esclusivamente la formulazione riportata sulla confezione originale.",
-    format: "Vaso da 50 ml",
-    storage:
-      "Conservare lontano da fonti dirette di calore e luce. Richiudere accuratamente dopo l'uso.",
+      "Snail secretion filtrate, Aqua, Cetyl alcohol, Dicaprylyl carbonate, Glycerin, Ceteareth-20, Tocopheryl acetate, Hydrolyzed elastin, Aesculus Hippocastanum seed extract, Centella asiatica extract, Urtica dioica extract, Propylene glycol, Parfum, Glucose, Sorbitol, Sodium glutamate, Sodium Hyaluronate, Pentylene glycol, Urea, Glycine, Hydrolyzed wheat protein, Lactic acid, Panthenol, Linalool, Hydroxyisohexyl 3-cyclohexene carboxaldehyde, Limonene, Benzyl alcohol, Ethylhexylglycerin.",
+    format: "Vaso in vetro da 50 ml (1.69 fl. oz.)",
+    storage: COSMETIC_STORAGE,
     usage:
-      "Applicare mattina e sera sulla pelle pulita di viso e collo, massaggiando fino a completo assorbimento.",
+      "Applicare sulla pelle massaggiando delicatamente fino a completo assorbimento.",
+    warnings: COSMETIC_WARNINGS,
   },
   {
-    name: "Crema mani nutriente",
-    image: "/images/products/8.png",
+    name: "Crema mani",
+    image: "/images/cosmetics/crema-mani.jpg",
     description:
-      "Crema mani dalla texture confortevole, pensata per nutrire la pelle e contrastare la sensazione di secchezza.",
+      "Nutriente e riparatrice, con pura bava di lumaca, melograno, vitamina E e mandorle dolci. Crema mani ad azione completa, studiata per contrastare secchezza, arrossamenti e macchie cutanee. La sua formula ricca e nutriente leviga e protegge la pelle, rendendola morbida e uniforme.",
     ingredients:
-      "INCI completo da sostituire con quello presente sull'etichetta reale del prodotto.",
-    format: "Tubo da 75 ml",
-    storage:
-      "Conservare in luogo fresco e asciutto, lontano da fonti di calore.",
+      "Aqua, Prunus Amygdalus Dulcis Oil, Snail Secretion Filtrate, Butyrospermum Parkii Butter, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Propylene Glycol, Glyceryl Stearate, Stearyl Alcohol, Cetyl Alcohol, Glycerin, Stearic Acid, Punica Granatum fruit extract, Tocopherol, Phenoxyethanol, Ethylhexylglycerin, Sodium Lauroyl Glutamate, Cellulose Gum, Centella Asiatica Extract, Parfum, Xanthan Gum.",
+    format: "Tubo da 100 ml (3.38 fl. oz.)",
+    storage: COSMETIC_STORAGE,
     usage:
-      "Applicare sulle mani ogni volta che se ne sente la necessità e massaggiare fino ad assorbimento.",
+      "Applicare una piccola quantità di prodotto sulle mani pulite e asciutte, massaggiando fino a completo assorbimento. Ripetere l'applicazione ogni volta che se ne sente il bisogno, soprattutto dopo il lavaggio delle mani o in caso di pelle particolarmente secca.",
+    warnings: COSMETIC_WARNINGS,
   },
   {
-    name: "Siero anti-età",
-    image: "/images/products/9.png",
+    name: "Mousse detergente",
+    image: "/images/cosmetics/mousse-detergente.jpg",
     description:
-      "Siero viso concentrato dalla texture leggera, studiato per completare la routine quotidiana di trattamento della pelle.",
+      "Idratante e lenitiva, 100% naturale, con bava di lumaca, calendula e camomilla. Una mousse soffice come una nuvola che deterge in profondità rispettando l'equilibrio cutaneo e preservando il naturale film idrolipidico. La glicerina vegetale amplifica l'azione idratante e protettiva, lasciando la pelle pura, vellutata e intensamente idratata.",
     ingredients:
-      "INCI da riportare integralmente dalla confezione ufficiale del cosmetico.",
-    format: "Flacone da 30 ml",
-    storage:
-      "Conservare lontano dalla luce diretta e da temperature elevate.",
+      "Chamomilla Recutita Flower Water*, Calendula Officinalis Flower Water*, Snail Secretion Filtrate, Cocamidopropyl betaine, Glycerin, Chamomilla Recutita Flower Extract*, Calendula Officinalis Extract*, Lactic Acid, Ascorbic acid, Tocopherol, Benzyl Alcohol, Ethylhexylglycerin. *Da agricoltura biologica.",
+    format: "Flacone con dispenser da 150 ml (5.07 fl. oz.)",
+    storage: COSMETIC_STORAGE,
     usage:
-      "Applicare alcune gocce su viso e collo detersi prima della crema abituale.",
+      "Massaggiare la mousse sulla pelle umida con movimenti delicati, quindi risciacquare con acqua tiepida. Ripetere mattina e sera per una detersione quotidiana di bellezza.",
+    warnings:
+      "Prodotto cosmetico per uso esterno. Non utilizzare in caso di ipersensibilità o allergia a uno o più componenti. Non ingerire. Evitare il contatto con occhi e mucose; in caso di contatto, risciacquare abbondantemente con acqua. Tenere fuori dalla portata dei bambini.",
   },
   {
-    name: "Balsamo labbra",
-    image: "/images/products/10.png",
+    name: "Scrub viso anti età",
+    image: "/images/cosmetics/scrub-viso-anti-eta.jpg",
     description:
-      "Trattamento pratico per mantenere le labbra morbide e protette durante la giornata.",
+      "Effetto setificante, 100% naturale, con microsfere di albicocca. Texture cremosa e vellutata dal delicato profumo naturale: le microsfere di albicocca esfoliano dolcemente la pelle, mentre la bava di lumaca rinnova l'incarnato. L'olio di jojoba nutre con vitamine e antiossidanti, mentre vite rossa e glicina donano un effetto seta.",
     ingredients:
-      "INCI da sostituire con la formulazione esatta riportata sulla confezione.",
-    format: "Stick da 5 ml",
-    storage:
-      "Conservare in luogo fresco e asciutto, evitando l'esposizione prolungata al calore.",
+      "Aqua, Vitis vinifera seed oil, Prunus Armeniaca seed powder, Snail secretion filtrate, Glycerin, Cetearyl alcohol, Sodium cetearyl sulfate, Cetyl alcohol, Ethylhexyl stearate, Simmondsia Chinensis seed oil, Glucose, Sorbitol, Sodium glutamate, Urea, Glycine, Hydrolyzed wheat protein, Parfum, Lactic acid, Panthenol, Benzyl alcohol, Ethylhexylglycerin.",
+    format: "Vaso da 100 ml (3.38 fl. oz.)",
+    storage: COSMETIC_STORAGE,
     usage:
-      "Applicare sulle labbra più volte durante la giornata secondo necessità.",
+      "Applicare il prodotto dopo un'accurata detersione, massaggiare delicatamente fino a completa esfoliazione e asportare.",
+    warnings: COSMETIC_WARNINGS,
   },
   {
-    name: "Crema corpo idratante",
-    image: "/images/products/11.png",
+    name: "Maschera viso levigante",
+    image: "/images/cosmetics/maschera-viso-levigante.jpg",
     description:
-      "Crema corpo pensata per lasciare la pelle morbida, nutrita e piacevolmente idratata dopo l'applicazione.",
+      "Idratante, illuminante e tonificante. Trattamento viso in tessuto formulato con bava di lumaca, acido ialuronico, allantoina e aloe vera. Lascia la pelle morbida, luminosa e levigata. Senza parabeni, paraffinum, petrolatum, siliconi, SLES, SLS, BHT/BHA, coloranti.",
     ingredients:
-      "INCI completo da inserire sulla base dell'etichetta reale del prodotto.",
-    format: "Vaso da 200 ml",
-    storage:
-      "Conservare lontano da fonti di calore e luce diretta.",
+      "Aqua [Water], Glycerin, Butylene glycol, Snail secretion filtrate, Phenoxyethanol, Isononyl isononanoate, Polyglyceryl-4 caprylate/caprate, Polyglyceryl-4 laurate/sebacate, Ethylhexylglycerin, Sodium polyacrylate, Allantoin, Aloe barbadensis leaf juice, Ethylhexyl stearate, Parfum [Fragrance], C18-22 hydroxyalkyl hydroxypropyl guar, Centaurea cyanus flower extract, Benzyl alcohol, Ethylhexylglycerin, Phenoxyethanol, Sodium hyaluronate, Potassium sorbate, Sodium benzoate, Citric acid, Linalool.",
+    format: "Maschera in tessuto monouso da 15 ml",
+    storage: COSMETIC_STORAGE,
     usage:
-      "Applicare quotidianamente sulla pelle pulita e massaggiare con movimenti circolari.",
+      "Dopo la detersione applicare la maschera in tessuto facendola aderire bene a tutte le parti del viso. Mantenere in posa per 15 minuti, quindi massaggiare il residuo fino a completo assorbimento. Concludere il trattamento applicando siero e crema specifica.",
   },
   {
-    name: "Gel doposole lenitivo",
-    image: "/images/products/12.png",
+    name: "Burro labbra",
+    image: "/images/cosmetics/burro-labbra.jpg",
     description:
-      "Gel fresco e leggero pensato per donare una piacevole sensazione di comfort alla pelle dopo l'esposizione solare.",
+      "Nutriente e protettivo, con bava di lumaca. Un burrocacao dal delicato aroma naturale, pensato per nutrire, proteggere e rigenerare anche le labbra più screpolate. Dona un immediato sollievo e aiuta a rafforzare la naturale barriera idrolipidica delle labbra, lasciandole morbide e idratate a lungo.",
     ingredients:
-      "INCI da sostituire integralmente con quello riportato sulla confezione originale.",
-    format: "Flacone da 150 ml",
-    storage:
-      "Conservare in luogo fresco e asciutto. Evitare l'esposizione diretta al sole.",
+      "Ricinus Communis Oil, Simmondsia Chinensis Seed Oil, Candelilla Cera, Octyldodecanol, Cera Alba, Hydrogenated Vegetable Oil, Theobroma Cacao Seed Butter, Prunus Armeniaca Kernel Oil, Olea Europaea Fruit Oil, Plukenetia Volubilis Seed Oil, Butyrospermum Parkii Butter, Tocopherol, Tocopheryl Acetate, Snail Secretion Filtrate, Aroma, Helianthus Annuus Seed Oil.",
+    format: "Stick da 4,5 ml",
+    storage: COSMETIC_STORAGE,
     usage:
-      "Applicare sulla pelle dopo l'esposizione solare e massaggiare delicatamente fino ad assorbimento.",
+      "Applicare sulle labbra più volte durante la giornata, ogni volta che se ne sente il bisogno.",
   },
 ];
 
 function ProductCard({
   product,
   onOpen,
+  imageAspect = "aspect-square",
 }: {
   product: Product;
   onOpen: (product: Product) => void;
+  imageAspect?: string;
 }) {
   return (
     <button
@@ -320,7 +328,7 @@ function ProductCard({
       onClick={() => onOpen(product)}
       className="group w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5"
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-[var(--soft-gray)]">
+      <div className={`relative ${imageAspect} w-full overflow-hidden bg-[var(--soft-gray)]`}>
         <Image
           src={product.image}
           alt={product.name}
@@ -435,6 +443,18 @@ function ProductModalContent({ product }: { product: Product }) {
             {product.storage}
           </p>
         </div>
+
+        {product.warnings && (
+          <div className="py-5">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--green)]">
+              Avvertenze
+            </p>
+
+            <p className="mt-2 font-sans text-[15px] leading-relaxed text-[var(--muted)]">
+              {product.warnings}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="mt-8 pb-2">
@@ -693,6 +713,7 @@ function ProductSplit({
   products,
   reversed,
   onOpenProduct,
+  cardImageAspect,
 }: {
   id?: string;
   eyebrow: string;
@@ -702,6 +723,7 @@ function ProductSplit({
   products: Product[];
   reversed: boolean;
   onOpenProduct: (product: Product) => void;
+  cardImageAspect?: string;
 }) {
   return (
     <div
@@ -766,6 +788,7 @@ function ProductSplit({
               <ProductCard
                 product={product}
                 onOpen={onOpenProduct}
+                imageAspect={cardImageAspect}
               />
             </motion.div>
           ))}
@@ -881,7 +904,7 @@ export function ProductsGrid() {
                 , un vasetto alla volta
               </>
             }
-            text="Creme e trattamenti naturali alla bava di lumaca, formulati per il viso, il corpo e le mani. Un'unica materia prima attiva, senza passaggi industriali che ne riducano le proprietà."
+            text="Creme e trattamenti naturali alla bava di lumaca, formulati per viso, mani e labbra. Un'unica materia prima attiva, senza passaggi industriali che ne riducano le proprietà."
             checklist={[
               "Bava raccolta con metodo cruelty-free",
               "Formulazioni naturali al 100%",
@@ -890,6 +913,7 @@ export function ProductsGrid() {
             products={creamProducts}
             reversed={false}
             onOpenProduct={setSelectedProduct}
+            cardImageAspect="aspect-[4/5]"
           />
         </Container>
       </section>

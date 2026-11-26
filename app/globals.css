@@ -8,7 +8,7 @@
 
   /* Text */
   --foreground: #1f1f1d;
-  --muted: #6f716b;
+  --muted: #5f615b;
 
   /* Brand */
   --green: #173f2b;
@@ -176,5 +176,95 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .privacy-banner {
     animation: none;
+  }
+}
+
+/* SITE INTRO (solo CSS, una volta per sessione)
+   Solo transform/opacity: animazioni gestite dalla GPU, nessun
+   ricalcolo di layout → nessun impatto su TBT. */
+
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  pointer-events: none;
+  will-change: transform;
+  animation: site-intro-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.9s forwards;
+}
+
+.site-intro__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  will-change: transform, opacity;
+  animation: site-intro-inner-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.9s
+    forwards;
+}
+
+.site-intro__logo {
+  width: 6.5rem;
+  height: 6.5rem;
+  object-fit: contain;
+  will-change: transform, opacity;
+  animation: site-intro-logo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site-intro__line {
+  display: block;
+  height: 1px;
+  width: 4rem;
+  background: var(--green);
+  transform-origin: center;
+  animation: site-intro-line-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s
+    both;
+}
+
+@keyframes site-intro-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes site-intro-line-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* il contenuto scende mentre il pannello sale: effetto "sipario" */
+@keyframes site-intro-inner-out {
+  to {
+    opacity: 0;
+    transform: translateY(40vh);
+  }
+}
+
+@keyframes site-intro-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+html[data-intro="skip"] .site-intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-intro {
+    display: none;
   }
 }

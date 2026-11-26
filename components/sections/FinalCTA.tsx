@@ -16,9 +16,9 @@ const valueProps = [
 ];
 
 const finalImages = [
-  "/images/final-recap.webp",
+  "/images/final-recap-iuvenes.jpg",
   "/images/benefit2.webp",
-  "/images/crema-1.png",
+  "/images/cosmetics/crema-viso-4x3.jpg",
 ];
 
 const textContainer = {

@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ProblemSolution } from "@/components/sections/ProblemSolution";
 import { BenefitsShowcase } from "@/components/sections/BenefitsShowcase";
 import { DifferentiatorsOrbit } from "@/components/sections/DifferentiatorsOrbit";
+import { CinematicSnail } from "@/components/sections/CinematicSnail";
 import { ZoomGallery } from "@/components/sections/ZoomGallery";
 import { ProductsGrid } from "@/components/sections/ProductsGrid";
 import { Allevamento } from "@/components/sections/Allevamento";
@@ -17,6 +18,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <CinematicSnail />
         <ProblemSolution />
         <BenefitsShowcase />
         <DifferentiatorsOrbit />

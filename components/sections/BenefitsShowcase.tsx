@@ -75,11 +75,11 @@ const blocks: BenefitBlock[] = [
         , dalla natura al vasetto
       </>
     ),
-    text: "La bava di lumaca diventa protagonista di una linea cosmetica dedicata alla cura quotidiana della pelle. Creme e trattamenti per viso, mani e corpo pensati per unire il mondo del nostro allevamento a un modo semplice e naturale di prendersi cura di sé.",
+    text: "La bava di lumaca diventa protagonista di una linea cosmetica dedicata alla cura quotidiana della pelle. Creme e trattamenti per viso, mani e labbra pensati per unire il mondo del nostro allevamento a un modo semplice e naturale di prendersi cura di sé.",
     images: [
-      "/images/crema-1.png",
-      "/images/crema-2.png",
-      "/images/crema-3.png",
+      "/images/cosmetics/linea-iuvenes.jpg",
+      "/images/cosmetics/crema-viso-orizzontale.jpg",
+      "/images/cosmetics/burro-labbra-orizzontale.jpg",
     ],
   },
 ];

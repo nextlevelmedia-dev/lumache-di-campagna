@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Lato } from "next/font/google";
 
 import { PrivacyBanner } from "@/components/layout/PrivacyBanner";
+import { SiteIntro, introScript } from "@/components/layout/SiteIntro";
 
 import "./globals.css";
 
@@ -71,8 +72,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it">
+    <html lang="it" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className={`${serif.variable} ${sans.variable} antialiased`}>
+        <SiteIntro />
         {children}
         <PrivacyBanner />
       </body>
